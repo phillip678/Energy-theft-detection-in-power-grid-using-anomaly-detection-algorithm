@@ -1,0 +1,80 @@
+:root {
+    --bg-body-light: radial-gradient(circle at top left, #ffffff, #e9f2ff);
+    --bg-card-light: rgba(255, 255, 255, 0.9);
+    --text-light: #111827;
+    --border-light: rgba(15, 23, 42, 0.08);
+
+    --bg-body-dark: radial-gradient(circle at top left, #111827, #020617);
+    --bg-card-dark: rgba(15, 23, 42, 0.9);
+    --text-dark: #f9fafb;
+    --border-dark: rgba(148, 163, 184, 0.35);
+}
+
+body[data-theme="light"] {
+    background: var(--bg-body-light);
+    color: var(--text-light);
+}
+
+body[data-theme="dark"] {
+    background: var(--bg-body-dark);
+    color: var(--text-dark);
+}
+
+.glass-card {
+    background: var(--bg-card-light);
+    border-radius: 16px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+body[data-theme="dark"] .glass-card {
+    background: var(--bg-card-dark);
+    border-color: var(--border-dark);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+}
+
+.glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+}
+
+.glass-card .card-body {
+    padding: 1.25rem 1.5rem;
+}
+
+.glass-nav {
+    backdrop-filter: blur(12px);
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.92), rgba(30, 64, 175, 0.9));
+}
+
+body[data-theme="light"] .glass-nav {
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.98), rgba(59, 130, 246, 0.92));
+}
+
+.glass-nav .navbar-brand,
+.glass-nav .nav-link {
+    color: #f9fafb !important;
+}
+
+.glass-nav .nav-link.active,
+.glass-nav .nav-link:hover {
+    color: #e5e7eb !important;
+}
+
+.form-control {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--text-light);
+    border-color: rgba(148, 163, 184, 0.7);
+}
+
+body[data-theme="dark"] .form-control {
+    background-color: #020617;
+    color: var(--text-dark);
+    border-color: rgba(148, 163, 184, 0.9);
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+}
+

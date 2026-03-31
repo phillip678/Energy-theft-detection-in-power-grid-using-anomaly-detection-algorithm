@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result - Energy Theft Detection{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card glass-card">
+            <div class="card-body">
+                <h4 class="card-title mb-3">Prediction Result</h4>
+                <p class="mb-1">
+                    <strong>Customer:</strong> {{ customer.name }} ({{ customer.customer_id }})
+                </p>
+                <p class="mb-3">
+                    <strong>Meter:</strong> {{ customer.meter_number }}
+                </p>
+
+                <div class="alert {% if result.is_theft %}alert-danger{% else %}alert-success{% endif %}">
+                    <h5 class="mb-1">
+                        {% if result.is_theft %}
+                            Possible Theft Detected
+                        {% else %}
+                            Pattern Appears Normal
+                        {% endif %}
+                    </h5>
+                    <p class="mb-0">
+                        Theft probability:
+                        <strong>{{ result.probability_theft|floatformat:3 }}</strong>
+                    </p>
+                </div>
+
+                <h5 class="mt-4">Model Breakdown</h5>
+                <ul>
+                    <li>CNN: {{ result.components.cnn|floatformat:3 }}</li>
+                    <li>Random Forest: {{ result.components.random_forest|floatformat:3 }}</li>
+                    <li>KNN: {{ result.components.knn|floatformat:3 }}</li>
+                </ul>
+
+                <div class="mt-4 d-flex justify-content-between">
+                    <a href="{% url 'monitoring:predict' %}" class="btn btn-outline-light">New Prediction</a>
+                    <a href="{% url 'monitoring:customer_detail' customer.pk %}" class="btn btn-primary">
+                        View Customer History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

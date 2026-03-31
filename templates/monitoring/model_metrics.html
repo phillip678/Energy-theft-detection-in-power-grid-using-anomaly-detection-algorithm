@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Model Metrics - Energy Theft Detection{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mb-4">
+    <div class="col-lg-8">
+        <div class="card glass-card">
+            <div class="card-body">
+                <h4 class="card-title mb-3">Model Performance Comparison</h4>
+                {% if not metrics %}
+                    <p class="text-muted mb-0">
+                        No metrics found yet. Run <code>python manage.py train_models</code> to train the
+                        CNN, classical models, and hybrid ensemble and generate metrics.
+                    </p>
+                {% else %}
+                    <div class="table-responsive mb-3">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>Accuracy</th>
+                                    <th>Precision</th>
+                                    <th>Recall</th>
+                                    <th>F1</th>
+                                    <th>ROC AUC</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for name, vals in metrics.items %}
+                                    <tr>
+                                        <td class="text-capitalize">{{ name|cut:"_"|title }}</td>
+                                        <td>{{ vals.accuracy|floatformat:3 }}</td>
+                                        <td>{{ vals.precision|floatformat:3 }}</td>
+                                        <td>{{ vals.recall|floatformat:3 }}</td>
+                                        <td>{{ vals.f1|floatformat:3 }}</td>
+                                        <td>{{ vals.roc_auc|floatformat:3 }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <canvas id="f1Chart" height="120"></canvas>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if metrics %}
+<script>
+    (function () {
+        const ctx = document.getElementById('f1Chart').getContext('2d');
+        const raw = {{ metrics|safe }};
+        const labels = Object.keys(raw).map(k => k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()));
+        const f1s = Object.values(raw).map(v => v.f1);
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'F1 Score',
+                    data: f1s,
+                    backgroundColor: 'rgba(37, 99, 235, 0.75)'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { labels: { color: '#111827' } }
+                },
+                scales: {
+                    x: { ticks: { color: '#111827' } },
+                    y: {
+                        ticks: { color: '#111827' },
+                        min: 0,
+                        max: 1
+                    }
+                }
+            }
+        });
+    })();
+</script>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}New Prediction - Energy Theft Detection{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card glass-card">
+            <div class="card-body">
+                <h4 class="card-title mb-3">Evaluate New Consumption Pattern</h4>
+                <p class="text-muted">
+                    Enter the user's consumption statistics. The system will run the hybrid CNN + ML model and
+                    tell you if the pattern is suspicious (possible theft) or normal.
+                </p>
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Customer ID</label>
+                            {{ form.customer_id }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Customer Name</label>
+                            {{ form.customer_name }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Meter Number</label>
+                            {{ form.meter_number }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Timestamp</label>
+                            {{ form.timestamp }}
+                            <div class="form-text text-muted">{{ form.timestamp.help_text }}</div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4 border-secondary">
+
+                    <h5 class="mb-3">Usage Features (kWh)</h5>
+                    <div class="row g-3">
+                        {% for field in form %}
+                            {% if field.name not in "customer_id customer_name meter_number timestamp" %}
+                                <div class="col-md-4">
+                                    <label class="form-label">{{ field.label }}</label>
+                                    {{ field }}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <div class="mt-4 text-end">
+                        <button class="btn btn-primary px-4" type="submit">Predict</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

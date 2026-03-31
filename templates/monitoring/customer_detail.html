@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ customer.name }} - Usage{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card glass-card mb-4">
+            <div class="card-body">
+                <h4 class="card-title mb-2">{{ customer.name }}</h4>
+                <p class="mb-1"><strong>Customer ID:</strong> {{ customer.customer_id }}</p>
+                <p class="mb-1"><strong>Meter:</strong> {{ customer.meter_number }}</p>
+                <p class="mb-0"><strong>Location:</strong> {{ customer.location|default:"N/A" }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card glass-card">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Consumption Records</h5>
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Consumption (kWh)</th>
+                                <th>Predicted Theft</th>
+                                <th>Probability</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in records %}
+                                <tr>
+                                    <td>{{ record.timestamp }}</td>
+                                    <td>{{ record.consumption_kwh|floatformat:2 }}</td>
+                                    <td>
+                                        {% if record.is_theft_predicted %}
+                                            <span class="badge bg-danger">Yes</span>
+                                        {% else %}
+                                            <span class="badge bg-success">No</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ record.theft_probability|floatformat:3 }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">No records yet.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
